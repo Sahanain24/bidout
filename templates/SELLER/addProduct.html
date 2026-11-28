@@ -1,0 +1,64 @@
+{% extends 'SELLER/common.html' %}
+{% block content %}
+{% load static %}
+
+    <div class="dashboard-section pt-120 pb-120">
+      <div class="container">
+        <div class="row g-4">       
+          <div class="col-lg-9">
+            <div class="tab-content" id="v-pills-tabContent">
+              <div>
+                <div class="dashboard-profile">
+                  <div class="owner">
+                    <div class="image">
+                      {% comment %} <img alt="image" src="../static/media/{{ i.image }}" /> {% endcomment %}
+                    </div>
+                    <div class="content">
+                      <h3>ADD PRODUCT</h3>
+                    </div>
+                  </div>
+                  <div class="form-wrapper">
+                    <form method="post" enctype="multipart/form-data">
+                      {% csrf_token %}
+                      <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-md-6">
+                          <div class="form-inner">
+                            <label>Product Name *</label>
+                            <input type="text" placeholder="Product name" name="productName" required/>
+                          </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-md-6">
+                          <div class="form-inner">
+                            <label>Description *</label>
+                            <input type="text" placeholder="Product Description" name="description" required/>
+                          </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-md-6">
+                          <div class="form-inner">
+                            <label>Base Price</label>
+                            <input type="text" placeholder="Base Price" name="amount" required/>
+                          </div>
+                        </div>   
+                        <div class="col-xl-6 col-lg-12 col-md-6">
+                          <div class="form-inner">
+                            <label>Product Image</label>
+                            <input type="file" name="image" />
+                          </div>
+                        </div>      
+                        <div class="col-12">
+                          <div class="button-group">
+                            <button type="submit" class="eg-btn profile-btn">Submit</button>
+                          </div>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+{% endblock %}

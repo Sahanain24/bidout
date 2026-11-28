@@ -1,0 +1,61 @@
+{% extends 'REFURIBISHMENT/common.html' %}
+{% block content %}
+<br><br>
+<div class="container mt-4">
+    <div class="invoice" style="max-width: 700px; margin: auto; border: 1px solid #ddd; border-radius: 8px; padding: 20px; background: #f9f9f9;">
+        <div class="header text-center mb-4">
+            <h2 style="margin: 0; font-size: 24px; font-weight: bold; color: #333;">Invoice</h2>
+            <p style="font-size: 14px; color: #555; "class="text-light">Thank you for your business!</p>
+            <hr style="border-top: 1px solid #ddd;">
+        </div>
+
+        {% for i in data %}
+        {% comment %} <div class="invoice-details mb-4">
+            <p style="margin-bottom: 5px;"><strong>Invoice Number:</strong> #{{ i.id }}</p>
+            <p style="margin-bottom: 5px;"><strong>Date:</strong> {{ i.created_at|date:"d M Y" }}</p>
+        </div> {% endcomment %}
+        <div class="seller-details mb-4">
+            <h4 style="margin: 0; font-size: 18px; color: #333;">Seller Details</h4>
+            <p style="margin: 5px 0;"><strong>Name:</strong> {{ i.sellerid.firstName }} {{ i.sellerid.lastName }}</p>
+            <p style="margin: 5px 0;"><strong>Email:</strong> {{ i.sellerid.email }}</p>
+            <p style="margin: 5px 0;"><strong>Phone:</strong> {{ i.sellerid.phone }}</p>
+        </div>
+<br>
+        <div class="product-details mb-4">
+            <h4 style="margin: 0; font-size: 18px; color: #333;"class="text-light">product-details</h4>
+            <table class="table table-bordered">
+                <thead class="bg-success text-light">
+                    <tr>
+                        <th>Seller Name</th>
+                        <th>Product Name</th>
+                        <th>Problem</th>
+                        <th>Amount (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ i.sellerid.firstName }} {{ i.sellerid.lastName }}</td>
+                        <td>{{ i.productId.productName }}</td>
+                        <td>{{ i.prblm }}</td>
+                        <td>₹{{ i.amount }}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end">Total Amount:</td>
+                        <td><strong>₹{{ i.amount }}</strong></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end">Status:</td>
+                        <td><strong>{{ i.status }}</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        {% endfor %}
+
+        <hr style="border-top: 1px solid #ddd; margin-top: 20px;">
+        <div class="footer text-center">
+            <p style="font-size: 14px; color: #777;"></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

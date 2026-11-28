@@ -1,0 +1,22 @@
+
+{% extends 'SELLER/common.html' %}
+{% block content %}
+<br><br>
+<div class="container mt-4">
+    
+    <hr>
+    {% for i in data %}
+    <div class="card p-3 mb-3" style="max-width: 400px; margin: auto; border: 1px solid #ddd; border-radius: 8px; box-shadow: 2px 2px 5px rgba(0,0,0,0.1);">
+        <div class="card-body">
+            <h5 class="card-title  text-center text-primary">Paid Details</h5>
+            {% comment %} <p><strong>Seller:</strong> {{ i.sellerid.firstName }} {{ i.sellerid.lastName }}</p> {% endcomment %}
+            <p><strong>Product:</strong> {{ i.productId.productName }}</p>
+            <p><strong>Problem:</strong> {{ i.prblm }}</p>
+            <p><strong>Amount:</strong> ₹{{ i.amount }}</p>
+            <p><strong>Current Status:</strong> {{ i.status }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

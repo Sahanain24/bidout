@@ -1,0 +1,75 @@
+{% extends 'SELLER/common.html' %}
+{% block content %}
+{% load static %}
+
+<div class="dashboard-section pt-120 pb-120">
+
+  <div class="table-wrapper container-fluid">
+    <h3 class="text-capitalize  text-success">
+      BIDDING HISTORY
+    </h3>
+
+    <table class="eg-table order-table table mb-0">
+      <thead>
+        <tr class="bg-dark">
+          <th class="text-light">Product</th>
+          <th class="text-light">Customer Name</th>
+          <th class="text-light">Customer Phone</th>
+          <th class="text-light">Bid Date</th>
+          <th class="text-light">Starting Bid Amount(INR)</th>
+          <th class="text-light">Bid Amount(INR)</th>
+          <th class="text-light">Status</th>
+          {% comment %} <th class="text-light">Bid Amount</th>
+          <th class="text-light">Status</th> {% endcomment %}
+          {% comment %} <th class="text-light">Action</th> {% endcomment %}
+          {% comment %} <th class="text-light">Action</th> {% endcomment %}
+        </tr>
+      </thead>
+      {% for i in data %}
+          <tbody>
+            <tr class="text-capitalize">
+              <td>{{ i.productId.productName }}</td>
+              <td>{{ i.customerId.firstName }} {{ i.customerId.lastName }}</td>
+              <td>{{ i.customerId.phone }}</td>
+              <td>{{ i.productId.bidStartDate }}</td>
+              <td>Rs.{{ i.productId.amount }} /-</td>
+              <td>Rs.{{ i.amount }} /-</td>
+              <td>
+                {% if i.productId.paymentStatus == 'PAID' %}
+                <p class="text-success">
+                 <b>
+
+                   {{ i.productId.paymentStatus }} /-
+                 </b> 
+                </p>
+                {% else %}
+                <p class="text-danger">Not Paid</p>
+                {% endif %}
+
+              </td>
+              {% comment %} {% if i.productId.bidStartDate == today_date|date:'Y-m-d' %}
+                <td>
+                  <h1 class="btn btn-success">Bidding On Going</h1>
+                </td> 
+              {% endif %} {% endcomment %}
+              {% comment %} {% if i.productId.bidStartDate > today_date|date:'Y-m-d' %}
+                <td data-label="Action">
+                  <button class="eg-btn action-btn green"><img alt="image" src="{% static 'assets/images/icons/aiction-icon.svg' %}" /></button>
+                </td>
+              {% elif i.productId.bidStartDate == today_date|date:'Y-m-d' %}
+                <td>
+                  <h1 class="btn btn-success">Bidding On Going</h1>
+                </td>
+              {% elif i.productId.bidStartDate < today_date|date:'Y-m-d' %}
+                <td>
+                  <h1 class="btn btn-danger">Bidding Ended</h1>
+                </td>
+              {% endif %} {% endcomment %}
+            </tr>
+          </tbody>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+{% endblock %}

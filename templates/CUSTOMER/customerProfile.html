@@ -1,0 +1,33 @@
+{% extends 'CUSTOMER/common.html' %}
+{% block content %}
+  {% load static %}
+
+  <div class="blog-details-section pt-120 pb-120">
+    <div class="container">
+      <div class="row gy-5">
+        {% for i in data %}
+          <div class="col-lg-6">
+            <div class="blog-details-single">
+              <div class="blog-img"></div>
+
+              <div class="blog-author gap-4 flex-md-nowrap flex-wrap" style="justify-content: flex-start; align-items: flex-start;">
+                <div class="author-image">
+                  <img alt="image" src="../static/media/{{ i.image }}" class="img-fluid" />
+                </div>
+                <div class="author-detials text-md-start text-center">
+                  <h5 style="text-transform: capitalize;">{{ i.firstName }} {{ i.lastName }}</h5>
+                  <p class="para">{{ i.phone }}</p>
+                  <p class="para">{{ i.email }}</p>
+                  <p class="para">{{ i.place }}</p>
+                  <p>
+                    <a href="/updateCustomer?id={{ i.id }}" class="btn btn-outline-success">UPDATE</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

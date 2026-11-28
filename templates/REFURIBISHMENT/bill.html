@@ -1,0 +1,25 @@
+{% extends 'REFURIBISHMENT/common.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2>Generate Bill</h2>
+    <hr>
+    <div class="card p-4">
+        <h4>Repair Details</h4>
+        <p><strong>Problem:</strong> {{ data.prblm }}</p>
+        <p><strong>Product:</strong> {{ data.productId.productName }}</p>
+        <p><strong>Current Status:</strong> {{ data.status }}</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="amount">Enter Repair Charge (Amount):</label>
+                <input type="text" name="amount" id="amount" class="form-control" placeholder="Enter amount in numbers only" required>
+            </div>
+            <br>
+            <button type="submit" class="btn btn-primary">Generate Bill</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

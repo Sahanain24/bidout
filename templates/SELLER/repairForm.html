@@ -1,0 +1,42 @@
+{% extends 'SELLER/common.html' %}
+{% block content %}
+{% load static %}
+
+<div class="signup-section pt-120 pb-120">
+    <img alt="image" src="{% static 'assets/images/bg/section-bg.png' %}" class="section-bg-top" />
+    <img alt="image" src="{% static 'assets/images/bg/section-bg.png' %}" class="section-bg-bottom" />
+    <div class="container">
+        <div class="row d-flex justify-content-center">
+            <div class="col-xl-6 col-lg-8 col-md-10">
+                <div class="form-wrapper wow fadeInUp" data-wow-duration="1.5s" data-wow-delay=".2s">
+                    <div class="form-title">
+                        <h3>Submit for Repair</h3>
+                    </div>
+                    <div class="bg-lightest border-1px p-25">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="refurbishment">Select Refurbishment:</label>
+                                <select name="refurId" id="refurbishment" required>
+                                    <option value="" disabled selected>Choose Refurbishment</option>
+                                    {% for refur in refurbishments %}
+                                    <option value="{{ refur.id }}">{{ refur.firstName }} {{refur.lastName}} ({{ refur.place }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <br>
+                            <div class="form-group">
+                                <label for="prblm">Problem Description:</label>
+                                <textarea name="prblm" id="prblm" placeholder="Enter the problem details..." rows="4" required></textarea>
+                            </div>
+                            <br>
+                            <button class="account-btn" type="submit">Apply for Repair</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

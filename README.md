@@ -116,3 +116,4 @@ static/media/      Uploaded images (not stored in Git)
 manage.py          Django command-line entry point
 requirements.txt   Python dependencies
 ```
+
